@@ -588,20 +588,24 @@ border: 0.7px solid #808080;
         margin-left:0;
       }
      .image-settings{
-  overflow:visible !important;
+  min-width:0;
+  max-width:100%;
+  overflow:hidden !important;
 }
 
 .image-settings table{
   display:table !important;
-  width:100%;
-  overflow:visible !important;
+  width:100% !important;
+  max-width:100%;
+  table-layout:fixed;
+  overflow:hidden !important;
   flex:none !important;
   min-height:auto !important;
 }
 
-.image-settings::-webkit-scrollbar,
-.image-settings table::-webkit-scrollbar{
-  display:none;
+.image-settings td{
+  overflow-wrap:anywhere;
+  word-break:break-word;
 }
     }
     .settings-section td{
