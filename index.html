@@ -673,7 +673,6 @@ border: 0.7px solid #808080;
     <tr><td>Sampler</td><td id="sampler"></td></tr>
     <tr><td>Noise</td><td id="noise"></td></tr>
     <tr><td>Quality</td><td id="quality"></td></tr>
-    <tr><td>UC</td><td id="settingsUC"></td></tr>
     <tr><td>CFG</td><td id="cfg"></td></tr>
 
     <tr class="settings-section"><td colspan="2">Guidance</td></tr>
@@ -903,8 +902,6 @@ document.getElementById("noise").textContent =
 document.getElementById("quality").textContent =
   getValue(["quality", "qualityToggle", "quality_toggle"]);
 
-document.getElementById("settingsUC").textContent =
-  getValue(["uc"]);
 
 document.getElementById("cfg").textContent =
   getValue(["scale"]);
@@ -987,7 +984,6 @@ document.getElementById("rescale").textContent = "-";
 document.getElementById("request").textContent = "-";
 document.getElementById("noise").textContent = "-";
 document.getElementById("quality").textContent = "-";
-document.getElementById("settingsUC").textContent = "-";
 document.getElementById("guidance").textContent = "-";
       resetEditStates();
       document.getElementById("memoBtn").style.display = "none";
