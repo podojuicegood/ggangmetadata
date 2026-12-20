@@ -1008,39 +1008,35 @@ document.getElementById("rescale").textContent = "-";
     }
 
     async function saveImageAs(){
-      if(!currentFile) return;
+        if(!currentFile) return;
 
-      let newName = document.getElementById("saveFileName").value.trim();
-      if(!newName){
-        newName = "image";
-      }
+  let newName = document.getElementById("saveFileName").value.trim();
 
-      syncEditableValues();
-      await persistCurrentGalleryMetadata();
+  if(!newName){
+    newName = "image";
+  }
 
-      const originalExt = (currentFile.name.split(".").pop() || "png").toLowerCase();
-      let fileToDownload = currentFile;
-      let finalExt = originalExt;
+  // 원본 파일의 확장자 유지
+  const originalExt = currentFile.name.split(".").pop();
+  const finalName = `${newName}.${originalExt}`;
 
-      if(currentMetadata){
-        const metadataJson = JSON.stringify(currentMetadata);
-        const sourcePngFile = await ensurePngFile(currentFile);
-        fileToDownload = await buildEditedPngFile(sourcePngFile, metadataJson);
-        finalExt = "png";
-      }
+  // 원본 파일 자체를 그대로 다운로드
+  const url = URL.createObjectURL(currentFile);
 
-      const finalName = `${newName}.${finalExt}`;
-      const url = URL.createObjectURL(fileToDownload);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = finalName;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = finalName;
 
-      closeSaveModal();
-    }
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+
+  setTimeout(() => {
+    URL.revokeObjectURL(url);
+  }, 1000);
+
+  closeSaveModal();
+}
 
     function addCurrentToGallery(){
       if(!currentFile) return;
