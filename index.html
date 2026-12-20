@@ -590,7 +590,10 @@ border: 0.7px solid #808080;
      .image-settings{
   min-width:0;
   max-width:100%;
-  overflow:hidden !important;
+  max-height:360px;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+  -webkit-overflow-scrolling:touch;
 }
 
 .image-settings table{
@@ -598,7 +601,7 @@ border: 0.7px solid #808080;
   width:100% !important;
   max-width:100%;
   table-layout:fixed;
-  overflow:hidden !important;
+  overflow:visible !important;
   flex:none !important;
   min-height:auto !important;
 }
