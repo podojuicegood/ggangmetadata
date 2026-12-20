@@ -638,6 +638,12 @@ border: 0.7px solid #808080;
     *::-webkit-scrollbar-thumb:hover {
   background: color-mix(in srgb, var(--border-color), black 20%) !important;
 }
+    /* 전체 스크롤바에도 커스텀 커서 적용 */
+*::-webkit-scrollbar,
+*::-webkit-scrollbar-thumb,
+*::-webkit-scrollbar-track {
+  cursor: inherit !important;
+}
   </style>
 </head>
 <body>
