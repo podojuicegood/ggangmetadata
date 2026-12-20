@@ -604,6 +604,16 @@ border: 0.7px solid #808080;
   display:none;
 }
     }
+    .settings-section td{
+  font-weight:700;
+  padding-top:10px;
+  border-bottom:1px solid var(--border-color);
+  opacity:1;
+}
+
+.settings-section td:first-child{
+  width:auto;
+}
   </style>
 </head>
 <body>
@@ -654,11 +664,20 @@ border: 0.7px solid #808080;
        <div class="card image-settings">
   <h3>Image Settings</h3>
   <table>
+    <tr class="settings-section"><td colspan="2">Generation</td></tr>
+    <tr><td>Model</td><td id="model"></td></tr>
+    <tr><td>Request</td><td id="request"></td></tr>
+    <tr><td>Resolution</td><td id="size"></td></tr>
     <tr><td>Seed</td><td id="seed"></td></tr>
     <tr><td>Steps</td><td id="steps"></td></tr>
     <tr><td>Sampler</td><td id="sampler"></td></tr>
+    <tr><td>Noise</td><td id="noise"></td></tr>
+    <tr><td>Quality</td><td id="quality"></td></tr>
+    <tr><td>UC</td><td id="settingsUC"></td></tr>
     <tr><td>CFG</td><td id="cfg"></td></tr>
-    <tr><td>Size</td><td id="size"></td></tr>
+
+    <tr class="settings-section"><td colspan="2">Guidance</td></tr>
+    <tr><td>Prompt Guidance</td><td id="guidance"></td></tr>
     <tr><td>Prompt Guidance Rescale</td><td id="rescale"></td></tr>
   </table>
 </div>
@@ -854,13 +873,50 @@ border: 0.7px solid #808080;
       document.getElementById("negative").textContent = negativePrompt;
 
       document.getElementById("seed").textContent = nai.seed || "-";
-document.getElementById("steps").textContent = nai.steps || "-";
-document.getElementById("sampler").textContent = nai.sampler || "-";
-document.getElementById("cfg").textContent = nai.scale || "-";
+const getValue = (keys) => {
+  for(const key of keys){
+    if(nai[key] !== undefined && nai[key] !== null && nai[key] !== ""){
+      return nai[key];
+    }
+  }
+  return "-";
+};
+
+document.getElementById("model").textContent =
+  getValue(["model", "model_name"]);
+
+document.getElementById("request").textContent =
+  getValue(["request", "request_type", "requestType"]);
+
+document.getElementById("seed").textContent =
+  getValue(["seed"]);
+
+document.getElementById("steps").textContent =
+  getValue(["steps"]);
+
+document.getElementById("sampler").textContent =
+  getValue(["sampler"]);
+
+document.getElementById("noise").textContent =
+  getValue(["noise", "noise_schedule", "noiseSchedule"]);
+
+document.getElementById("quality").textContent =
+  getValue(["quality", "qualityToggle", "quality_toggle"]);
+
+document.getElementById("settingsUC").textContent =
+  getValue(["uc"]);
+
+document.getElementById("cfg").textContent =
+  getValue(["scale"]);
+
+document.getElementById("guidance").textContent =
+  getValue(["scale"]);
+
 document.getElementById("size").textContent =
   (nai.width && nai.height) ? `${nai.width} x ${nai.height}` : "-";
 
-document.getElementById("rescale").textContent = nai.cfg_rescale ?? "-";
+document.getElementById("rescale").textContent =
+  getValue(["cfg_rescale"]);
       try{
         currentCharPrompt = nai.v4_prompt.caption.char_captions[0].char_caption || "";
         currentCharUC = nai.v4_negative_prompt.caption.char_captions[0].char_caption || "";
@@ -927,6 +983,12 @@ document.getElementById("rescale").textContent = nai.cfg_rescale ?? "-";
       document.getElementById("charPrompt").textContent = "";
       document.getElementById("charUC").textContent = "";
 document.getElementById("rescale").textContent = "-";
+      document.getElementById("model").textContent = "-";
+document.getElementById("request").textContent = "-";
+document.getElementById("noise").textContent = "-";
+document.getElementById("quality").textContent = "-";
+document.getElementById("settingsUC").textContent = "-";
+document.getElementById("guidance").textContent = "-";
       resetEditStates();
       document.getElementById("memoBtn").style.display = "none";
     }
